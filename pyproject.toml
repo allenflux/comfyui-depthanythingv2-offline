@@ -1,0 +1,14 @@
+[project]
+name = "comfyui-depthanythingv2-offline"
+description = "Offline-ready, memory-guarded repackaging of ComfyUI-DepthAnythingV2 with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
+version = "1.0.3"
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/allenflux/comfyui-depthanythingv2-offline"
+Upstream = "https://github.com/kijai/ComfyUI-DepthAnythingV2"
+
+[tool.comfy]
+PublisherId = "thirdparty"
+DisplayName = "ComfyUI-DepthAnythingV2 (Offline)"
+Icon = ""
