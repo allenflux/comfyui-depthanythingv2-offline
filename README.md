@@ -1,41 +1,70 @@
-<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="Depth Anything V2 · 从单张照片估计场景的相对深度"></h1>
+# Depth Anything V2
 
-<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a></p>
+简体中文 · [English](README.en.md)
 
-用 Depth Anything V2 从单张图像估计场景中各处的相对远近。加载模型后将照片转成深度图，可用于深度控制或前后景分层。
+## 简介
 
-## 使用示例
+用 Depth Anything V2 从单张图像估计场景中各处的相对远近。
 
-![加载深度模型 → 接入场景照片 → 估计相对深度 → 预览前后景层次](docs-cn/art/workflow.svg)
+**主要功能**
+
+- 从单张图像估计相对深度
+- 支持自动精度选择及 BF16、FP16、FP32
+- 以 `IMAGE` 输出深度图，便于预览或接入控制模型
+
+<details>
+<summary>常用参数的可选值</summary>
+
+- [DownloadAndLoadDepthAnythingV2Model](#node-2) · `precision`  
+  `auto` · `bf16` · `fp16` · `fp32`
+
+</details>
+
+<a name="catalog"></a>
+
+[查看全部 2 个节点及接线图](#ports)
+
+## 示例
+
+<details>
+<summary>从单张照片估计相对深度</summary>
+
+相关节点　[DownloadAndLoadDepthAnythingV2Model](#node-2) · [Depth Anything V2](#node-1)
+
+![从单张照片估计相对深度](docs-cn/art/workflow.svg)
+
+![DownloadAndLoadDepthAnythingV2Model 接线图](docs-cn/art/node-002.svg)
+
+</details>
+
+## ComfyUI 工作流
+
+在画布上添加 [DownloadAndLoadDepthAnythingV2Model](#node-2)。
+
+载入模型后接入单张照片，生成表示场景相对远近的深度图。先预览主体与背景的分界，再用它控制构图或分层处理前后景。
 
 <a name="install"></a>
 
-## 安装与定位
+## 安装
 
-接口参考版本 **1.0.6**　·　**2** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
-
-配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`，将 CLI 指向提供此版本的 Registry。
 
 ```bash
 comfy node install comfyui-depthanythingv2-offline@1.0.6 --mode local --no-deps --exit-on-fail
 ```
 
-重启 ComfyUI 后，在画布上双击并搜索 **Depth Anything V2**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+`--no-deps` 会跳过依赖安装，运行时使用镜像和包中已有的依赖。重启 ComfyUI 后，双击画布搜索 `Depth Anything V2`。
 
-<a name="catalog"></a>
+参考环境为 Linux x86_64、Python 3.12 和 ComfyUI 0.48.1。
 
-## 节点索引
+<a name="ports"></a>
 
-点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
-
-| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
-|:---|:---|---:|:---|
-| [Depth Anything V2](#node-1) | `DepthAnything_V2` | 2 / 0 | `IMAGE` |
-| [DownloadAndLoadDepthAnythingV2Model](#node-2) | `DownloadAndLoadDepthAnythingV2Model` | 1 / 1 | `DAMODEL` |
+## 参数与接线图
 
 <a name="node-1"></a>
 
-### Depth Anything V2
+<details>
+<summary>Depth Anything V2</summary>
 
 工作流标识 `DepthAnything_V2`　·　菜单 `DepthAnythingV2`
 
@@ -47,9 +76,12 @@ comfy node install comfyui-depthanythingv2-offline@1.0.6 --mode local --no-deps 
 | 必填 | `images` | `IMAGE` | 图像批次 |
 | 输出 1 | `image` | `IMAGE` | 图像批次 |
 
+</details>
+
 <a name="node-2"></a>
 
-### DownloadAndLoadDepthAnythingV2Model
+<details>
+<summary>DownloadAndLoadDepthAnythingV2Model</summary>
 
 工作流标识 `DownloadAndLoadDepthAnythingV2Model`　·　菜单 `DepthAnythingV2`
 
@@ -61,13 +93,13 @@ comfy node install comfyui-depthanythingv2-offline@1.0.6 --mode local --no-deps 
 | 可选 | `precision` | `COMBO` | `auto` / `bf16` / `fp16` / `fp32` |
 | 输出 1 | `da_v2_model` | `DAMODEL` | — |
 
-## 参考资料
+</details>
 
-[打包说明](PACKAGING.md)　 / 　[原版说明](#original)
+---
+
+[打包说明](PACKAGING.md)
 
 <a name="original"></a>
-
-## 原版说明
 
 <details>
 <summary>展开查看原有文档、来源与版本说明</summary>
